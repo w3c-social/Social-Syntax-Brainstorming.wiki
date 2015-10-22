@@ -1,0 +1,173 @@
+# Syntax
+
+## Posts
+
+A post is composed of a "type" property, and one or more additional properties that describe the post.
+
+The "type" property has a value that describes the vocabulary of this post. Common values include "entry", "card", etc. See [Microformats 2 vocabularies](http://microformats.org/wiki/microformats-2#v2_vocabularies) for the full list.
+
+Any additional properties in the post object are considered part of the post's vocabulary.
+
+### Author
+
+An author is represented by the h-card vocabulary, and consists of a name, photo URL, URL to the author profile, and [others](http://microformats.org/wiki/h-card).
+
+```json
+{
+  "type": "card",
+  "name": "Aaron Parecki",
+  "photo": "http://aaronparecki.com/photo.jpg",
+  "url": "http://aaronparecki.com/"
+}
+```
+
+### Post Properties
+
+The list of valid post properties is out of scope of this syntax document, and are defined by the vocabularies instead. This allows new vocabularies to be developed outside the development of the syntax.
+
+Most values will be strings. If a property (such as `author`) references another object, the value of the property is a JSON object with a property "url" referencing the object, and may contain other properties that belong to the original object.
+
+### Example Post
+
+```json
+{
+  "type": "entry",
+  "published": "2015-10-20T15:49:00-0700",
+  "url": "http://example.com/post/fsjeuu8372",
+  "author": {
+    "type": "card",
+    "name": "Alice",
+    "url": "http://alice.example.com",
+    "photo": "http://alice.example.com/photo.jpg"
+  },
+  "name": "Hello World",
+  "content": "This is a blog post"
+}
+```
+
+```json
+{
+  "type": "entry",
+  "published": "2015-10-20T15:49:00-0700",
+  "url": "http://example.com/like/r23eugi02c",
+  "author": {
+    "type": "card",
+    "name": "Alice",
+    "url": "http://alice.example.com",
+    "photo": "http://alice.example.com/photo.jpg"
+  },
+  "like-of": "http://bob.example.com/post/100"
+}
+```
+
+
+## Collections
+
+Posts can live inside of collections. A collection may be a home page feed, or a feed of other posts such as a list of contacts, a list of things someone has liked, etc. There is no requirement that all posts in a collection need to be of the same type.
+
+The collection may also have its own properties such as "name" or "author". 
+
+```json
+{
+  "type": "feed",
+  "url": "http://alice.example.com/collectionurl",
+  "name": "Alice's Home Page",
+  "author": {
+    "type": "card",
+    "name": "Alice",
+    "url": "http://alice.example.com",
+    "photo": "http://alice.example.com/photo"
+  },
+  "items": [
+    {
+      ...
+    }
+  ]
+}
+```
+
+## Deriving the Syntax
+
+This syntax is derived from HTML with Microformats2, converted to JSON, converted to a simplified JSON. The examples below illustrate the process.
+
+## Note
+
+### HTML + Microformats
+```html
+<article class="h-entry">
+  <h1 class="p-name">Hello World</h1>
+  <p>Published by <a class="p-author h-card" href="http://example.com/">A. Developer</a>
+     on <a href="http://example.com/2015/10/21" class="u-url"><time class="dt-published" datetime="2015-10-21T12:00:00-0700">October 21<sup>st</sup>, 2015</time></a>
+ 
+  <p class="p-summary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar.</p>
+ 
+  <div class="e-content"><p>Donec dapibus enim lacus, <i>a vehicula magna bibendum non</i>. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in.</p></div>
+</article>
+```
+
+### Parsed Microformats JSON
+
+```json
+{
+  "items": [
+    {
+      "type": [
+        "h-entry"
+      ],
+      "properties": {
+        "author": [
+          {
+            "type": [
+              "h-card"
+            ],
+            "properties": {
+              "name": [
+                "A. Developer"
+              ],
+              "url": [
+                "http:\/\/example.com\/"
+              ]
+            },
+            "value": "A. Developer"
+          }
+        ],
+        "name": [
+          "Hello World"
+        ],
+        "summary": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar."
+        ],
+        "url": [
+          "http:\/\/example.com\/2015\/10\/21"
+        ],
+        "published": [
+          "2015-10-21T12:00:00-0700"
+        ],
+        "content": [
+          {
+            "html": "<p>Donec dapibus enim lacus, <i>a vehicula magna bibendum non<\/i>. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in.<\/p>",
+            "value": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Simplified JSON
+
+```json
+{
+  "type": "entry",
+  "author": {
+    "name": "A. Developer",
+    "url": "http://example.com"
+  },
+  "published": "2015-10-21T12:00:00-0700",
+  "url": "http://example.com/2015/10/21",
+  "name": "Hello World",
+  "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar.",
+  "content": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
+}
+```
