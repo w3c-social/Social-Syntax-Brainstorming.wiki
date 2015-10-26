@@ -53,6 +53,41 @@ Since the microformats parser knows that a value came from an img, video or audi
 
 The type would be either "image", "audio" or "video" depending on the HTML tag it was parsed from. The nice thing is that this requires no additional work on the part of the author of the HTML, since it is all derived from the markup they use.
 
+#### Multiple URLs for video/audio/picture
+Since HTML video/audio/picture tags may have multiple URLs, we need a way to convey this information in the JSON representation.
+
+```html
+<div class="h-entry">
+  <video class="u-video" width="640" height="360" preload controls>
+    <source src="sample_h264.mov" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"' />
+    <source src="sample_ogg.ogv" type='video/ogg; codecs="theora, vorbis"' />
+    <source src="sample_webm.webm" type='video/webm; codecs="vp8, vorbis"' />
+  </video>
+</div>
+```
+
+```json
+{
+  "type": "entry",
+  "video": [
+    {
+      "type": "video",
+      "content-type": "video/mp4",
+      "url": "sample_h264.mov"
+    },
+    {
+      "type": "video",
+      "content-type": "video/ogg",
+      "url": "sample_ogg.ogg"
+    },
+    {
+      "type": "video",
+      "content-type": "video/webm",
+      "url": "sample_webm.webm"
+    }
+  ]
+}
+```
 
 ### Post Properties
 
