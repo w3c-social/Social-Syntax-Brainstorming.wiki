@@ -21,6 +21,22 @@ An author is represented by the h-card vocabulary, and consists of a name, photo
 }
 ```
 
+#### Alternate
+If every value that is a URL is required to be in an object with a property of url, this would look like below:
+
+```json
+{
+  "type": "card",
+  "name": "Aaron Parecki",
+  "photo": {
+    "url": "http://aaronparecki.com/photo.jpg"
+  },
+  "url": "http://aaronparecki.com/"
+}
+```
+
+This would mean in order to know if something is a URL, you wouldn't need any knowledge of the vocab, and would not need to inspect the value, which simplifies consumption of the data.
+
 ### Post Properties
 
 The list of valid post properties is out of scope of this syntax document, and are defined by the vocabularies instead. This allows new vocabularies to be developed outside the development of the syntax.
