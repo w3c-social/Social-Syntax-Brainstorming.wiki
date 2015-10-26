@@ -37,6 +37,23 @@ If every value that is a URL is required to be in an object with a property of u
 
 This would mean in order to know if something is a URL, you wouldn't need any knowledge of the vocab, and would not need to inspect the value, which simplifies consumption of the data.
 
+Since the microformats parser knows that a value came from an img, video or audio tag, we could even specify the type of this nested photo object:
+
+```json
+{
+  "type": "card",
+  "name": "Aaron Parecki",
+  "photo": {
+    "type": "image",
+    "url": "http://aaronparecki.com/photo.jpg"
+  },
+  "url": "http://aaronparecki.com/"
+}
+```
+
+The type would be either "image", "audio" or "video" depending on the HTML tag it was parsed from.
+
+
 ### Post Properties
 
 The list of valid post properties is out of scope of this syntax document, and are defined by the vocabularies instead. This allows new vocabularies to be developed outside the development of the syntax.
