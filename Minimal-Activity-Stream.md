@@ -2,56 +2,32 @@
 
 ## Posts
 
+### Post Objects
 A post is composed of a "type" property, and one or more additional properties that describe the post.
 
 The "type" property has a value that describes the vocabulary of this post. Common values include "entry", "card", etc. See [Microformats 2 vocabularies](http://microformats.org/wiki/microformats-2#v2_vocabularies) for the full list.
 
 Any additional properties in the post object are considered part of the post's vocabulary.
 
-### Author
-
-An author is represented by the h-card vocabulary, and consists of a name, photo URL, URL to the author profile, and [others](http://microformats.org/wiki/h-card).
-
-```json
-{
-  "type": "card",
-  "name": "Aaron Parecki",
-  "photo": "http://aaronparecki.com/photo.jpg",
-  "url": "http://aaronparecki.com/"
-}
-```
-
-#### Alternate
-If every value that is a URL is required to be in an object with a property of url, this would look like below:
+### URL Values
+Every value that is a URL is in an object with a property of url.
 
 ```json
 {
-  "type": "card",
-  "name": "Aaron Parecki",
-  "photo": {
-    "url": "http://aaronparecki.com/photo.jpg"
-  },
-  "url": "http://aaronparecki.com/"
+  "url": "http://example.com/image/100.jpg"
 }
 ```
 
-This would mean in order to know if something is a URL, you wouldn't need any knowledge of the vocab, and would not need to inspect the value, which simplifies consumption of the data.
+This means in order to know if something is a URL, you don't need any knowledge of the vocabulary, and do not need to inspect the value, which simplifies consumption of the data.
 
-Since the microformats parser knows that a value came from an img, video or audio tag, we could even specify the type of this nested photo object:
+Since the microformats parser knows that a value came from an img, video or audio tag, we can even specify the type of the nested object. The type of the object is either "image", "audio" or "video" depending on the HTML tag it was parsed from. The nice thing is that this requires no additional work on the part of the author of the HTML, since it is all derived from the markup they use.
 
 ```json
 {
-  "type": "card",
-  "name": "Aaron Parecki",
-  "photo": {
-    "type": "image",
-    "url": "http://aaronparecki.com/photo.jpg"
-  },
-  "url": "http://aaronparecki.com/"
+  "type": "image",
+  "url": "http://example.com/image/100.jpg"
 }
 ```
-
-The type would be either "image", "audio" or "video" depending on the HTML tag it was parsed from. The nice thing is that this requires no additional work on the part of the author of the HTML, since it is all derived from the markup they use.
 
 #### Multiple URLs for video/audio/picture
 Since HTML video/audio/picture tags may have multiple URLs, we need a way to convey this information in the JSON representation.
@@ -106,7 +82,10 @@ Most values will be strings. If a property (such as `author`) references another
     "type": "card",
     "name": "Alice",
     "url": "http://alice.example.com",
-    "photo": "http://alice.example.com/photo.jpg"
+    "photo": {
+      "type": "image",
+      "url": "http://alice.example.com/photo.jpg"
+    }
   },
   "name": "Hello World",
   "content": "This is a blog post"
@@ -122,7 +101,10 @@ Most values will be strings. If a property (such as `author`) references another
     "type": "card",
     "name": "Alice",
     "url": "http://alice.example.com",
-    "photo": "http://alice.example.com/photo.jpg"
+    "photo": {
+      "type": "image",
+      "url": "http://alice.example.com/photo.jpg"
+    }
   },
   "like-of": {
     "url": "http://bob.example.com/post/100"
@@ -130,6 +112,21 @@ Most values will be strings. If a property (such as `author`) references another
 }
 ```
 
+### Author
+
+An author is represented by the h-card vocabulary, and consists of a name, photo URL, URL to the author profile, and [others](http://microformats.org/wiki/h-card). This is represented by the following JSON.
+
+```json
+{
+  "type": "card",
+  "name": "Aaron Parecki",
+  "photo": {
+    "type": "image",
+    "url": "http://aaronparecki.com/photo.jpg"
+  },
+  "url": "http://aaronparecki.com/"
+}
+```
 
 ## Collections
 
@@ -146,7 +143,10 @@ The collection may also have its own properties such as "name" or "author".
     "type": "card",
     "name": "Alice",
     "url": "http://alice.example.com",
-    "photo": "http://alice.example.com/photo"
+    "photo": {
+      "type": "image",
+      "url": "http://alice.example.com/photo"
+    }
   },
   "items": [
     {
