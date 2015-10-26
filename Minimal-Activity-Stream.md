@@ -1,5 +1,14 @@
 # Syntax
 
+## Reserved Keywords
+The following keywords are reserved and cannot be used as property names in vocabularies.
+
+* type
+* url
+* children
+* content-type
+* value
+
 ## Posts
 
 ### Post Objects
@@ -127,6 +136,21 @@ An author is represented by the h-card vocabulary, and consists of a name, photo
     "url": "http://aaronparecki.com/photo.jpg"
   },
   "url": "http://aaronparecki.com/"
+}
+```
+
+### HTML Content
+By default, any string value is to be interpreted as literal plaintext. This means when displaying a string in an HTML page, it must be HTML escaped.
+
+If the value of a property should be interpreted as HTML, it should be enclosed in an object noting its content type as follows.
+
+```json
+{
+  "type": "entry",
+  "content": {
+    "content-type": "text/html",
+    "value": "<b>Hello World</b>"
+  }
 }
 ```
 
