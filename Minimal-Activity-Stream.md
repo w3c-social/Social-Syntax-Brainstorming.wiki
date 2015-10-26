@@ -18,7 +18,7 @@ Every value that is a URL is in an object with a property of url.
 }
 ```
 
-This means in order to know if something is a URL, you don't need any knowledge of the vocabulary, and do not need to inspect the value, which simplifies consumption of the data.
+This means in order to know if something is a URL, you don't need any knowledge of the vocabulary, and do not need to inspect the value to see if it looks like a URL, which simplifies consumption of the data.
 
 Since the microformats parser knows that a value came from an img, video or audio tag, we can even specify the type of the nested object. The type of the object is either "image", "audio" or "video" depending on the HTML tag it was parsed from. The nice thing is that this requires no additional work on the part of the author of the HTML, since it is all derived from the markup they use.
 
@@ -67,9 +67,11 @@ Since HTML video/audio/picture tags may have multiple URLs, we need a way to con
 
 ### Post Properties
 
-The list of valid post properties is out of scope of this syntax document, and are defined by the vocabularies instead. This allows new vocabularies to be developed outside the development of the syntax.
+The list of valid post properties is defined by the vocabularies. This allows new vocabularies to be developed outside the development of the syntax.
 
 Most values will be strings. If a property (such as `author`) references another object, the value of the property is a JSON object with a property "url" referencing the object, and may contain other properties that belong to the original object.
+
+Values may also be arrays if the vocabulary allows for multiple values of the property.
 
 ### Example Post
 
@@ -148,10 +150,21 @@ The collection may also have its own properties such as "name" or "author".
       "url": "http://alice.example.com/photo"
     }
   },
-  "items": [
-    {
-      ...
-    }
+  "children": [
+    { ... },
+    { ... }
+  ]
+}
+```
+
+### Multiple items on a page
+If an HTML page contains multiple top-level items, (most commonly found when a page contains a list of h-entrys), the parser creates an implicit top-level collection with no properties.
+
+```json
+{
+  "children": [
+    { ... },
+    { ... }
   ]
 }
 ```
