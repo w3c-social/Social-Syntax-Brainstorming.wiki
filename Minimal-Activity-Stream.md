@@ -51,7 +51,7 @@ Since the microformats parser knows that a value came from an img, video or audi
 }
 ```
 
-The type would be either "image", "audio" or "video" depending on the HTML tag it was parsed from.
+The type would be either "image", "audio" or "video" depending on the HTML tag it was parsed from. The nice thing is that this requires no additional work on the part of the author of the HTML, since it is all derived from the markup they use.
 
 
 ### Post Properties
