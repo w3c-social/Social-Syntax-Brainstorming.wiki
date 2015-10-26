@@ -56,7 +56,9 @@ Most values will be strings. If a property (such as `author`) references another
     "url": "http://alice.example.com",
     "photo": "http://alice.example.com/photo.jpg"
   },
-  "like-of": "http://bob.example.com/post/100"
+  "like-of": {
+    "url": "http://bob.example.com/post/100"
+  }
 }
 ```
 
