@@ -193,6 +193,29 @@ If an HTML page contains multiple top-level items, (most commonly found when a p
 }
 ```
 
+## Alternative
+
+Using `@type` and `@id` instead of `type` and `url` lets people use JSON-LD if they want, but can ignore it otherwise. This is how the [annotations group](http://www.w3.org/TR/annotation-model/#annotations) has written their spec.
+
+```json
+{
+  "@type": "entry",
+  "@id": "http://example.com/post/fsjeuu8372",
+  "published": "2015-10-20T15:49:00-0700",
+  "author": {
+    "@type": "card",
+    "@id": "http://alice.example.com",
+    "name": "Alice",
+    "photo": {
+      "@type": "image",
+      "@id": "http://alice.example.com/photo.jpg"
+    }
+  },
+  "name": "Hello World",
+  "content": "This is a blog post"
+}
+```
+
 ## Deriving the Syntax
 
 This syntax is derived from HTML with Microformats2, converted to JSON, converted to a simplified JSON. The examples below illustrate the process.
