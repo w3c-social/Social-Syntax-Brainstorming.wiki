@@ -291,11 +291,12 @@ This syntax is derived from HTML with Microformats2, converted to JSON, converte
 {
   "type": "entry",
   "author": {
-    "name": "A. Developer",
-    "url": "http://example.com"
+    "type": "card",
+    "url": "http://example.com",
+    "name": "A. Developer"
   },
-  "published": "2015-10-21T12:00:00-0700",
   "url": "http://example.com/2015/10/21",
+  "published": "2015-10-21T12:00:00-0700",
   "name": "Hello World",
   "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus imperdiet ultrices pulvinar.",
   "content": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
