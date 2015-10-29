@@ -307,11 +307,28 @@ This syntax is derived from HTML with Microformats2, converted to JSON, converte
 
 ```json
 {
-  "@context":
-  {
-     "url": "@id",
-     "type": "@type",
-     "lang": "@language"
-  }
+  "@context": [
+    {
+      "mf": "http://microformats.org/wiki/",
+      "url": "@id",
+      "type": "@type",
+      "lang": "@language"
+    },
+    {
+      "adr": "mf:h-adr",
+      "card": "mf:h-card",
+      "entry": "mf:h-entry",
+      "event": "mf:h-event",
+      "feed": "mf:h-feed",
+      "geo": "mf:h-geo",
+      "item": "mf:h-item",
+      "listing": "mf:h-listing",
+      "product": "mf:h-product",
+      "recipe": "mf:h-recipe",
+      "resume": "mf:h-resume",
+      "review": "mf:h-review",
+      "review-aggregate": "mf:h-review-aggregate"
+    }
+  ]
 }
 ```
