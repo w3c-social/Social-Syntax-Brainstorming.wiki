@@ -312,6 +312,7 @@ This syntax is derived from HTML with Microformats2, converted to JSON, converte
     "url": "@id",
     "type": "@type",
     "lang": "@language",
+    "value": "@value",
 
 
     "adr": "mf:h-adr",
