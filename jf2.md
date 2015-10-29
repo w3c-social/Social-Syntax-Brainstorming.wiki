@@ -335,7 +335,7 @@ This syntax is derived from HTML with Microformats2, converted to JSON, converte
     "altitude": "mf:microformats2#p-altitude",
     "anniversary": "mf:microformats2#dt-anniversary",
     "audio": "mf:microformats2#u-audio",
-    "author": "mf:microformats2#p-author"
+    "author": "mf:microformats2#p-author",
     "author": "mf:microformats2#p-author",
     "bday": "mf:microformats2#dt-bday",
     "best": "mf:microformats2#p-best",
