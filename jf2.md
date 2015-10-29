@@ -302,3 +302,16 @@ This syntax is derived from HTML with Microformats2, converted to JSON, converte
   "content": "Donec dapibus enim lacus, a vehicula magna bibendum non. Phasellus id lacinia felis, vitae pellentesque enim. Sed at quam dui. Suspendisse accumsan, est id pulvinar consequat, urna ex tincidunt enim, nec sodales lectus nulla et augue. Cras venenatis vehicula molestie. Donec sagittis elit orci, sit amet egestas ex pharetra in."
 }
 ```
+
+## Context
+
+```json
+{
+  "@context":
+  {
+     "url": "@id",
+     "type": "@type",
+     "lang": "@language"
+  }
+}
+```
