@@ -305,6 +305,9 @@ This syntax is derived from HTML with Microformats2, converted to JSON, converte
 
 ## Context
 
+A more updated version at https://github.com/dissolve/socialstream/blob/master/jf2.php
+currently hosted at http://stream.thatmustbe.us/jf2.php
+
 ```json
 {
   "@context": {
