@@ -4,7 +4,6 @@
 The following keywords are reserved and cannot be used as property names in vocabularies.
 
 * type
-* url
 * children
 * content-type
 * value
@@ -18,23 +17,72 @@ The "type" property has a value that describes the vocabulary of this post. Comm
 
 Any additional properties in the post object are considered part of the post's vocabulary.
 
-### URL Values
-Every value that is a URL is in an object with a property of url.
+### Post Properties
+
+The list of valid post properties is defined by the vocabularies. This allows new vocabularies to be developed outside the development of the syntax.
+
+Most values will be strings. If a property (such as `author`) references another object and wants to include other data about the object, the value of the property is a JSON object with a property "url" referencing the object and other properties that belong to the original object. Consumers that encounter an object with a URL on a different domain should not trust the embedded data and should fetch it from the external domain.
+
+Values may also be arrays if the vocabulary allows for multiple values of the property.
+
+### Example Post
 
 ```json
 {
-  "url": "http://example.com/image/100.jpg"
+  "type": "entry",
+  "published": "2015-10-20T15:49:00-0700",
+  "url": "http://example.com/post/fsjeuu8372",
+  "author": {
+    "type": "card",
+    "name": "Alice",
+    "url": "http://alice.example.com",
+    "photo": "http://alice.example.com/photo.jpg"
+  },
+  "name": "Hello World",
+  "content": "This is a blog post"
 }
 ```
 
-This means in order to know if something is a URL, you don't need any knowledge of the vocabulary, and do not need to inspect the value to see if it looks like a URL, which simplifies consumption of the data.
+```json
+{
+  "type": "entry",
+  "published": "2015-10-20T15:49:00-0700",
+  "url": "http://example.com/like/r23eugi02c",
+  "author": {
+    "type": "card",
+    "name": "Alice",
+    "url": "http://alice.example.com",
+    "photo": "http://alice.example.com/photo.jpg"
+  },
+  "like-of": "http://bob.example.com/post/100"
+}
+```
 
-Since the microformats parser knows that a value came from an img, video or audio tag, we can even specify the type of the nested object. The type of the object is either "image", "audio" or "video" depending on the HTML tag it was parsed from. The nice thing is that this requires no additional work on the part of the author of the HTML, since it is all derived from the markup they use.
+### Author
+
+An author is represented by the h-card vocabulary, and consists of a name, photo URL, URL to the author profile, and [others](http://microformats.org/wiki/h-card). This is represented by the following JSON.
 
 ```json
 {
-  "type": "image",
-  "url": "http://example.com/image/100.jpg"
+  "type": "card",
+  "name": "Aaron Parecki",
+  "photo": "http://aaronparecki.com/photo.jpg",
+  "url": "http://aaronparecki.com/"
+}
+```
+
+### HTML Content
+By default, any string value is to be interpreted as literal plaintext. This means when displaying a string in an HTML page, it must be HTML escaped.
+
+If the value of a property should be interpreted as HTML, it should be enclosed in an object noting its content type as follows.
+
+```json
+{
+  "type": "entry",
+  "content": {
+    "content-type": "text/html",
+    "value": "<b>Hello World</b>"
+  }
 }
 ```
 
@@ -56,101 +104,18 @@ Since HTML video/audio/picture tags may have multiple URLs, we need a way to con
   "type": "entry",
   "video": [
     {
-      "type": "video",
       "content-type": "video/mp4",
       "url": "sample_h264.mov"
     },
     {
-      "type": "video",
       "content-type": "video/ogg",
       "url": "sample_ogg.ogg"
     },
     {
-      "type": "video",
       "content-type": "video/webm",
       "url": "sample_webm.webm"
     }
   ]
-}
-```
-
-### Post Properties
-
-The list of valid post properties is defined by the vocabularies. This allows new vocabularies to be developed outside the development of the syntax.
-
-Most values will be strings. If a property (such as `author`) references another object, the value of the property is a JSON object with a property "url" referencing the object, and may contain other properties that belong to the original object.
-
-Values may also be arrays if the vocabulary allows for multiple values of the property.
-
-### Example Post
-
-```json
-{
-  "type": "entry",
-  "published": "2015-10-20T15:49:00-0700",
-  "url": "http://example.com/post/fsjeuu8372",
-  "author": {
-    "type": "card",
-    "name": "Alice",
-    "url": "http://alice.example.com",
-    "photo": {
-      "type": "image",
-      "url": "http://alice.example.com/photo.jpg"
-    }
-  },
-  "name": "Hello World",
-  "content": "This is a blog post"
-}
-```
-
-```json
-{
-  "type": "entry",
-  "published": "2015-10-20T15:49:00-0700",
-  "url": "http://example.com/like/r23eugi02c",
-  "author": {
-    "type": "card",
-    "name": "Alice",
-    "url": "http://alice.example.com",
-    "photo": {
-      "type": "image",
-      "url": "http://alice.example.com/photo.jpg"
-    }
-  },
-  "like-of": {
-    "url": "http://bob.example.com/post/100"
-  }
-}
-```
-
-### Author
-
-An author is represented by the h-card vocabulary, and consists of a name, photo URL, URL to the author profile, and [others](http://microformats.org/wiki/h-card). This is represented by the following JSON.
-
-```json
-{
-  "type": "card",
-  "name": "Aaron Parecki",
-  "photo": {
-    "type": "image",
-    "url": "http://aaronparecki.com/photo.jpg"
-  },
-  "url": "http://aaronparecki.com/"
-}
-```
-
-### HTML Content
-By default, any string value is to be interpreted as literal plaintext. This means when displaying a string in an HTML page, it must be HTML escaped.
-
-If the value of a property should be interpreted as HTML, it should be enclosed in an object noting its content type as follows.
-
-```json
-{
-  "type": "entry",
-  "content": {
-    "content-type": "text/html",
-    "value": "<b>Hello World</b>"
-  }
 }
 ```
 
@@ -169,10 +134,7 @@ The collection may also have its own properties such as "name" or "author".
     "type": "card",
     "name": "Alice",
     "url": "http://alice.example.com",
-    "photo": {
-      "type": "image",
-      "url": "http://alice.example.com/photo"
-    }
+    "photo": "http://alice.example.com/photo"
   },
   "children": [
     { ... },
@@ -206,10 +168,7 @@ Using `@type` and `@id` instead of `type` and `url` lets people use JSON-LD if t
     "@type": "card",
     "@id": "http://alice.example.com",
     "name": "Alice",
-    "photo": {
-      "@type": "image",
-      "@id": "http://alice.example.com/photo.jpg"
-    }
+    "photo": "http://alice.example.com/photo.jpg"
   },
   "name": "Hello World",
   "content": "This is a blog post"
